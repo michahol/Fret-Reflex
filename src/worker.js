@@ -1,0 +1,14 @@
+// Fret Reflex Worker: serves the app from ./public and the leaderboard API at /api/scores.
+import { onRequestGet, onRequestPost } from './scores.js';
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/scores') {
+      if (request.method === 'GET') return onRequestGet({ request, env });
+      if (request.method === 'POST') return onRequestPost({ request, env });
+      return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, POST' } });
+    }
+    return env.ASSETS.fetch(request);
+  }
+};

@@ -1,8 +1,12 @@
-# Only needed if you deploy with the Wrangler CLI. Dashboard uploads can ignore this file.
+# Cloudflare Worker with static assets. Deploy command: npx wrangler deploy
 name = "fret-reflex"
-pages_build_output_dir = "."
+main = "src/worker.js"
 compatibility_date = "2026-12-01"
 
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Leaderboard storage. No id needed: Wrangler creates the KV namespace on first deploy.
 [[kv_namespaces]]
 binding = "SCORES"
-id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"

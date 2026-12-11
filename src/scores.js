@@ -1,5 +1,4 @@
-// Cloudflare Pages Function: GET/POST /api/scores
-// Needs a KV namespace bound as SCORES (Pages project → Settings → Bindings → KV namespace).
+// Leaderboard API used by src/worker.js. Needs the SCORES KV binding from wrangler.toml.
 const BOARD = /^(blitz|tempo|money|daily-\d{4}-\d{1,2}-\d{1,2})$/;
 const MAX = { blitz: 300, tempo: 400, money: 1000000, daily: 2000 };
 const LADDER = new Set([100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000]);
