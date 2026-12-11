@@ -1,0 +1,8 @@
+# Only needed if you deploy with the Wrangler CLI. Dashboard uploads can ignore this file.
+name = "fret-reflex"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "SCORES"
+id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
